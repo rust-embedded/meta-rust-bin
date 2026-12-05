@@ -40,6 +40,9 @@ CARGO_FEATURES ??= ""
 # Control the Cargo build type (debug or release)
 CARGO_BUILD_PROFILE ?= "release"
 
+# Debug info for the release profile, set empty to keep the crate's own setting
+CARGO_PROFILE_RELEASE_DEBUG ?= "true"
+
 CARGO_INSTALL_DIR ?= "${D}${bindir}"
 
 def cargo_profile_to_builddir(profile):
@@ -126,7 +129,9 @@ cargo_bin_do_compile() {
     export CARGO_TARGET_${CARGO_TARGET_LINKER_NAME}_LINKER="${WRAPPER_DIR}/linker-wrapper.sh"
     export CARGO_HOST_LINKER="${WRAPPER_DIR}/linker-native-wrapper.sh"
     export CARGO_BUILD_FLAGS="-C rpath"
-    export CARGO_PROFILE_RELEASE_DEBUG="true"
+    if [ -n "${CARGO_PROFILE_RELEASE_DEBUG}" ]; then
+        export CARGO_PROFILE_RELEASE_DEBUG="${CARGO_PROFILE_RELEASE_DEBUG}"
+    fi
 
     # The CC crate defaults to using CFLAGS when compiling everything. We can
     # give it custom flags for compiling on the host.

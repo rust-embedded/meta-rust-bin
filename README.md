@@ -114,6 +114,17 @@ adding a space-separated list of `CARGO_FEATURES` to the recipe:
 CARGO_FEATURES = "feature1 feature2"
 ```
 
+### Release Debug Info
+
+By default the release profile is built with full debug info
+(`CARGO_PROFILE_RELEASE_DEBUG = "true"`), which Yocto then splits into the
+`-dbg` package. Set it to another Cargo `debug` value, or to an empty string to
+use the `debug` setting from the crate's own `Cargo.toml`:
+
+```bitbake
+CARGO_PROFILE_RELEASE_DEBUG = ""
+```
+
 ### Using Components Individually
 
 Although the `cargo` class is the easiest way to use this layer, the components
